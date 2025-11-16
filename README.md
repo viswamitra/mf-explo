@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mutual Fund Explorer
+
+A Next.js application that allows you to search and explore Indian mutual funds using the public MF API.
+
+## Features
+
+- **Search Functionality**: Search for mutual funds by name (supports HDFC, SBI, ICICI, and 700+ other schemes)
+- **Real-time Search**: Live autocomplete suggestions as you type
+- **Detailed Information**: View comprehensive mutual fund details including:
+  - Fund house name
+  - Scheme type and category
+  - Latest NAV (Net Asset Value)
+  - Approximate 1-year returns
+  - Historical NAV data
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Modern UI**: Built with Tailwind CSS for a clean, professional look
+
+## API
+
+This project uses the free MF API: `https://api.mfapi.in/mf`
+
+### Endpoints Used:
+- `GET /mf` - Returns list of all mutual fund schemes
+- `GET /mf/{schemeCode}` - Returns detailed information about a specific scheme
 
 ## Getting Started
 
-First, run the development server:
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+(Note: If port 3000 is already in use, Next.js will automatically use the next available port)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How to Use
 
-## Learn More
+1. **Search for a Mutual Fund**:
+   - Type the name of a mutual fund in the search box (e.g., "HDFC", "SBI", "ICICI")
+   - Select from the autocomplete suggestions
 
-To learn more about Next.js, take a look at the following resources:
+2. **View Details**:
+   - Click on any mutual fund from the search results
+   - View comprehensive details including NAV history and returns
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Explore Different Funds**:
+   - Search for different mutual funds to compare their performance
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech Stack
+
+- **Framework**: Next.js 16 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **API**: MF API (https://api.mfapi.in/mf)
+
+## Project Structure
+
+```
+mutual-fund-explorer/
+├── app/
+│   ├── page.tsx          # Main page with search and details
+│   ├── layout.tsx        # Root layout
+│   └── globals.css       # Global styles
+├── types/
+│   └── mutual-fund.ts    # TypeScript type definitions
+├── public/               # Static assets
+└── package.json          # Dependencies and scripts
+```
 
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
