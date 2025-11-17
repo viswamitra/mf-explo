@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { MutualFundScheme, MutualFundDetails, NAVData } from '@/types/mutual-fund';
 
 export default function Home() {
+  const [mounted, setMounted] = useState(false);
   const [allSchemes, setAllSchemes] = useState<MutualFundScheme[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredSchemes, setFilteredSchemes] = useState<MutualFundScheme[]>([]);
@@ -11,8 +12,15 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // Handle mounting
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   // Fetch all schemes on mount
   useEffect(() => {
+    if (!mounted) return;
+
     const fetchSchemes = async () => {
       try {
         const response = await fetch('https://api.mfapi.in/mf');
@@ -23,7 +31,7 @@ export default function Home() {
       }
     };
     fetchSchemes();
-  }, []);
+  }, [mounted]);
 
   // Filter schemes based on search term
   useEffect(() => {
@@ -70,6 +78,25 @@ export default function Home() {
     const returns = ((latestNAV - oneYearNAV) / oneYearNAV) * 100;
     return returns.toFixed(2);
   };
+
+  if (!mounted) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-8">
+            <h1 className="text-4xl font-bold text-gray-900 mb-2">
+              Mutual Fund Explorer
+            </h1>
+            <p className="text-gray-600">Search and explore Indian mutual funds</p>
+          </div>
+          <div className="bg-white rounded-lg shadow-md p-12 text-center">
+            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+            <p className="mt-4 text-gray-600">Loading...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
